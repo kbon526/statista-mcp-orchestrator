@@ -1,0 +1,50 @@
+[project]
+name = "statista-consumer-mcp"
+version = "0.1.0"
+description = "MCP orchestration layer over Statista's consumer-insight API: persona parsing, scenario presets, structured enrichment."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "zz" },
+]
+keywords = [
+    "mcp",
+    "statista",
+    "consumer-research",
+    "persona",
+    "claude",
+    "anthropic",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "anyio>=4.0.0",
+]
+
+[project.scripts]
+statista-consumer-mcp = "statista_consumer_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/kbon526/statista-mcp-orchestrator"
+Repository = "https://github.com/kbon526/statista-mcp-orchestrator"
+Issues = "https://github.com/kbon526/statista-mcp-orchestrator/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/statista_consumer_mcp"]
